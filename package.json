@@ -1,0 +1,26 @@
+{
+  "name": "taco-campaign",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5185 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 4185 --strictPort",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.2.0",
+    "@fontsource/bebas-neue": "^5.2.0",
+    "@fontsource/inter": "^5.3.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/functions": "^3.12.1",
+    "gsap": "^3.15.1",
+    "jose": "^6.2.19",
+    "nodemailer": "^10.6.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "vite": "^8.4.0"
+  }
+}

@@ -1,0 +1,22 @@
+/* Forest: the deck's own look. Forest-green chapter slides with the deck's soft circles, cream content slides,
+   near-black for Idea 2; Georgia headlines as in the deck, the key words in leaf green or lime. Paw prints walk
+   across the screen at each chapter. (The palette is base.css's fallback; this file adds the personality.) */
+html[data-variant='forest'] {
+  --blob: rgba(197, 213, 138, 0.13);
+  --accent: #E9CB3B;
+}
+[data-variant='forest'] .slide[data-tone='forest'] { --blob: rgba(197, 213, 138, 0.13); }
+[data-variant='forest'] .slide[data-tone='cream'] .split-pic .frame,
+[data-variant='forest'] .slide[data-tone='cream'] .jw-face img { border: 6px solid #fff; }
+[data-variant='forest'] .open-title em, [data-variant='forest'] .breaker-title em { color: #C5D58A; }
+
+/* chapter: paw prints walk up across the screen */
+[data-variant='forest'] .fx i { width: 7vw; aspect-ratio: 1; background: #C5D58A; -webkit-mask: var(--paw) center / contain no-repeat; mask: var(--paw) center / contain no-repeat; rotate: 58deg; }
+[data-variant='forest'] .fx i:nth-child(1) { left: 6%; top: 80%; }
+[data-variant='forest'] .fx i:nth-child(2) { left: 16%; top: 62%; }
+[data-variant='forest'] .fx i:nth-child(3) { left: 28%; top: 66%; }
+[data-variant='forest'] .fx i:nth-child(4) { left: 38%; top: 47%; }
+[data-variant='forest'] .fx i:nth-child(5) { left: 50%; top: 51%; }
+[data-variant='forest'] .fx i:nth-child(6) { left: 60%; top: 32%; }
+[data-variant='forest'] .fx i:nth-child(7) { left: 72%; top: 36%; }
+[data-variant='forest'] .fx i:nth-child(8) { left: 82%; top: 17%; }

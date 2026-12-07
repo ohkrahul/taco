@@ -1,0 +1,30 @@
+{
+  "regions": [
+    "sin1"
+  ],
+  "rewrites": [
+    {
+      "source": "/(forest|street|night)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api/logout"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

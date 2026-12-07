@@ -1,0 +1,53 @@
+# TACO Campaign: progress ledger
+
+Source: `D:\ecco\TACO Campaign FINAL.pptx` (36 slides, 7 Dec 2026). Our campaign pitch to TACO (The Animal Care
+Organization): Idea 1 "Jaanwar Kahika" and Idea 2 "Indies Got Talent" (TACO × Pedigree). Built on the TSBI Events
+site's engine (deck.js, zoom.js, login, tracking), with the content made interactive instead of flat slides.
+
+## Rulings
+
+- **Three looks, one content source, T switches them:**
+  - `/forest` (default): the deck's own forest, cream and ink.
+  - `/street` (Street Indie): marigold, newsprint and stickers, a rubber-stamp chapter opener.
+  - `/night` (Night Screening): black, grain, Bebas, projector beam.
+  - Each slide keeps the deck's tone (`data-tone`), and the look paints it. `light` in each look's JS says which tones get the dark header.
+- **Four showpieces** (user's pick, 7 Dec), all in `src/sections/slides.js`:
+  - **Film** (`#film`): the 10 storyboard frames play as an animatic with the Hindi lines as subtitles, ending on the three supers. Thumbnails jump; Pause/Play; one click skips to the supers.
+  - **Meet the jaanwars** (`#jaanwars`): Cat → Donkey → Monkey → Cow, one per click. Each script comes in line by line, then its supers. The tabs jump (`jump()` in deck.js).
+  - **OOH** (`#ooh`): five boards show the insult; one click flips them all in turn to the billboard; any board flips on its own when clicked or tapped. Deck slides 16–21 merged into this one slide.
+  - **Counters:** the meal tracker on `#drive` counts up and then keeps ticking. Entries = meals on `#drivers` counts to the deck's 10K+ target. Meme votes on `#memes` keep coming in; a heart adds yours; the leader gets the crown. The expected-outcome numbers on `#outcome` count up.
+- **Demo numbers are labelled on screen** ("demo numbers", "demo voting"): the meal count (12,486), the meme votes and the sample certificate ("Meera", meal #12,487). They are not stored; votes reset on reload.
+- **Slide 26's two reference pictures (SUNX, We.Dream) are other organisations' campaigns**, so they are not published. The microsite slide shows our own sample certificate with a stamp instead. Image 22 (a small TSBI mark) is unused.
+- **Slide 35 (expected outcome) was one flat picture.** Only the logo and the dog are kept (cropped in extract-deck.py); the numbers are HTML and count up.
+- **Copy we wrote** (not in the deck):
+  - the cover chips
+  - "Meet the jaanwars"
+  - "The internet votes"
+  - the board labels and English glosses on the Hindi and Gujarati boards
+  - the tracker note
+  - "At the 10K+ participants the campaign aims for"
+  - the sample certificate
+- **Copy fixes:**
+  - "insaanono" → "insaanon"
+  - "baith te" → "baithte"
+  - "reh jaatien hai" → "reh jaate hain"
+  - "Every helping hand count" → "counts"
+  - The frame labels 7/8 repeated on deck slide 10 don't show on the site.
+- **Kept as the deck has it (ask the user):**
+  - The Cow's Super 1 repeats the Monkey's "Become as carefree as they are".
+  - The Cow is credited "Rekha or Ila Arun".
+  - "XX" engagement on the outcome slide.
+- **Login and tracking** use the same Neon DB and SMTP as Thums Up/TSBI. Rows are `site = 'taco'`, the cookie is `taco_session`, and the site has its own `SESSION_SECRET`. The code email and the login page are in the Forest look.
+- Assets come only through `scripts/extract-deck.py`.
+
+## Log
+
+- 7 Dec 2026: v1.
+  - 20 slides in three looks, with phone scroll mode, the four showpieces, login and tracking code.
+  - Reviewed on the dev server (port 5185) at 1440, 1920 and 390.
+  - The lock was checked in Node: pages redirect to /login, media get a 401, `taco_session` passes.
+  - Not yet built, deployed or pushed.
+- 7 Dec 2026, after review:
+  - **Learnings:** three indie photo prints on the right half. They are the deck's meme and Indies Got Talent photos, cropped below their captions with CSS `--ar` + `object-position: bottom`.
+  - **Film:** the full voiceover script runs down the right side, one row per frame with a small frame image. The row on screen lights up; clicking a row jumps to its frame. It replaces the thumbnail strip.
+  - **Summary:** the TACO × TSBI logos moved bottom-left, off the presenter bar.

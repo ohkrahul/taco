@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Log in · TACO Campaign</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%23213D0F'/%3E%3Ccircle cx='7' cy='3' r='1.7' fill='%23E9CB3B'/%3E%3C/svg%3E" />
+  <style>html{background:#213D0F}</style>
+</head>
+<body class="login">
+  <main class="login-card">
+    <img class="login-logo" src="/img/taco-logo.webp" alt="TACO" />
+    <p class="login-kicker">A campaign by TSBI</p>
+    <h1>Jaanwar <em>Kahika</em></h1>
+
+    <form id="email-form" novalidate>
+      <label for="email">Your work email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="name@company.com" />
+      <button type="submit">Send me a code</button>
+    </form>
+
+    <form id="code-form" hidden novalidate>
+      <label for="code">Enter the 6-digit code we sent to <b id="sent-to"></b></label>
+      <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required placeholder="••••••" />
+      <button type="submit">Open the deck</button>
+      <p class="login-links"><button type="button" id="resend" class="link">Send a new code</button> · <button type="button" id="change" class="link">Use another email</button></p>
+    </form>
+
+    <p id="message" class="login-message" role="alert" aria-live="polite"></p>
+    <p class="login-notice">To follow up on this deck, TSBI records which slides you view and for how long, your device, your approximate location, and screenshot or print attempts.</p>
+  </main>
+  <script type="module" src="/src/login.js"></script>
+</body>
+</html>

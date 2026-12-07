@@ -1,0 +1,34 @@
+/* Night Screening: the campaign as a premiere. Near-black slides with film grain and a vignette, Bebas Neue
+   titles, subtitle yellow for the key words; a chapter opens with a projector beam sweeping the room. */
+@import '@fontsource/bebas-neue/400.css';
+
+html[data-variant='night'] {
+  --f-bg: #0D140B; --f-text: #F3EFE4; --f-text2: #A9B29C; --f-brand: #FFD447; --f-card: #172013; --f-card-text: #F3EFE4; --f-line: rgba(243, 239, 228, 0.16); --f-on: #111;
+  --c-bg: #10120F; --c-text: #F3EFE4; --c-text2: #A7AA9F; --c-brand: #FFD447; --c-card: #1B1E19; --c-card-text: #F3EFE4; --c-line: rgba(243, 239, 228, 0.14); --c-on: #111;
+  --i-bg: #080908; --i-text: #F3EFE4; --i-text2: #A7AA9F; --i-brand: #FFD447; --i-card: #161815; --i-card-text: #F3EFE4; --i-line: rgba(243, 239, 228, 0.14); --i-on: #111;
+  --bg: var(--f-bg); --text: var(--f-text); --text-2: var(--f-text2); --brand: var(--f-brand); --line: var(--f-line);
+  --accent: #FFD447; --on-brand: #111; --veil: rgba(0, 0, 0, 0.88); --blob: rgba(255, 212, 71, 0.045);
+  --font-display: 'Bebas Neue', Impact, sans-serif; --h2-weight: 400; --em-weight: 400; --case: uppercase; --track: 0.012em; --lh: 0.95;
+  --h2: clamp(46px, 5.2vw, 100px); --radius: 10px;
+  --card-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  --insult-bg: #000; --insult-text: #F3EFE4; --insult-hot: #FFD447;
+  --super-bg: #000; --super-bg-2: #1E211C; --super-text: #FFD447; --super-kicker: #A7AA9F;
+  --tracker-bg: #000; --tracker-text: #F3EFE4; --tracker-hot: #FFD447;
+}
+/* a vignette on every slide, a spotlight on the chapter slides, grain over everything */
+[data-variant='night'] .slide { box-shadow: inset 0 0 18vw rgba(0, 0, 0, 0.75); }
+[data-variant='night'] .slide[data-tone='forest'] { background: radial-gradient(70vw 70vh at 30% 45%, #1F2C18, #0D140B 70%); }
+[data-variant='night'] body::after { content: ''; position: fixed; inset: -20%; z-index: 45; pointer-events: none; opacity: 0.08; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 0.9s steps(5) infinite; }
+@keyframes grain { 0% { translate: 0 0; } 20% { translate: -3% 2%; } 40% { translate: 2% -3%; } 60% { translate: -2% -1%; } 80% { translate: 3% 3%; } }
+@media (prefers-reduced-motion: reduce) { [data-variant='night'] body::after { animation: none; } }
+[data-variant='night'] .statement { font-size: clamp(34px, 3.6vw, 66px); line-height: 1.02; }
+[data-variant='night'] .sub { background: none; color: #FFD447; text-shadow: 0 2px 8px #000, 0 0 2px #000; font-style: normal; font-size: clamp(15px, 2.8cqh, 24px); }
+[data-variant='night'] .jw-lines { font-family: var(--font-body); font-style: normal; }
+[data-variant='night'] .jw-lines .jw-last { color: #FFD447; }
+[data-variant='night'] .m-win { color: #111; }
+[data-variant='night'] .insult { font-size: clamp(28px, 3.2vw, 62px); }
+[data-variant='night'] .open-routes span { color: #FFD447; box-shadow: inset 0 0 0 1px rgba(255, 212, 71, 0.4); }
+
+/* chapter: a projector beam sweeps the room, then a flash */
+[data-variant='night'] .fx i:nth-child(1) { left: 50%; top: -20vh; width: 60vw; height: 150vh; margin-left: -30vw; transform-origin: 50% 0; background: linear-gradient(to bottom, rgba(255, 236, 170, 0.55), rgba(255, 236, 170, 0) 80%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(12px); }
+[data-variant='night'] .fx i:nth-child(2) { inset: 0; background: #FFF6D8; }
