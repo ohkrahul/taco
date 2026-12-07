@@ -7,7 +7,8 @@ export const config = {
   matcher: ['/', '/index.html', '/forest', '/street', '/night', '/img/:path*', '/video/:path*'],
 };
 
-const OPEN = new Set(['/img/taco-logo.webp', '/img/tsbi-logo-white.webp']); // the login page's own logo
+// the login page's own pictures: the logos and four indie photos (no celebrities)
+const OPEN = new Set(['taco-logo', 'tsbi-logo-white', 'insight-dog', 'drive-kids', 'idea-feeder', 'volunteer-vet'].map((n) => `/img/${n}.webp`));
 
 export default async function middleware(request) {
   const url = new URL(request.url);

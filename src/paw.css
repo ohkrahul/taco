@@ -1,0 +1,5 @@
+/* A paw print (--paw is also the deck's walking paw trail), and the prints that follow the mouse: src/paw.js. */
+:root { --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='68' rx='22' ry='19'/%3E%3Cellipse cx='22' cy='42' rx='9' ry='12' transform='rotate(-20 22 42)'/%3E%3Cellipse cx='40' cy='26' rx='9' ry='13'/%3E%3Cellipse cx='60' cy='26' rx='9' ry='13'/%3E%3Cellipse cx='78' cy='42' rx='9' ry='12' transform='rotate(20 78 42)'/%3E%3C/svg%3E"); }
+
+.paw { position: fixed; z-index: 45; width: 18px; aspect-ratio: 1; margin: -9px 0 0 -9px; background: var(--accent); -webkit-mask: var(--paw) center / contain no-repeat; mask: var(--paw) center / contain no-repeat; pointer-events: none; animation: paw-fade 1.2s ease-out forwards; }
+@keyframes paw-fade { from { opacity: 0.6; } to { opacity: 0; } }

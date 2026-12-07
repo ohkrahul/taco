@@ -3,6 +3,9 @@
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import './login.css';
+import { pawTrail } from './paw.js';
+
+pawTrail();
 
 const $ = (id) => document.getElementById(id);
 const asked = new URLSearchParams(location.search).get('next') || '/';

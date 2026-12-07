@@ -5,14 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Log in · TACO Campaign</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%23213D0F'/%3E%3Ccircle cx='7' cy='3' r='1.7' fill='%23E9CB3B'/%3E%3C/svg%3E" />
-  <style>html{background:#213D0F}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%230F1A1B'/%3E%3Ccircle cx='7' cy='3' r='1.7' fill='%23EECA29'/%3E%3C/svg%3E" />
+  <style>html{background:#0F1A1B}</style>
 </head>
 <body class="login">
+  <div class="login-page"><!-- the layout lives here, not on body, so elements extensions inject into body can't shift it -->
+  <!-- the campaign in one loop: the insult struck out, the deck's own supers over indie photos (open in middleware.js) -->
+  <aside class="login-art" aria-hidden="true">
+    <img src="/img/insight-dog.webp" alt="" style="--i: 0; --pos: 50% 38%" fetchpriority="high" />
+    <img src="/img/drive-kids.webp" alt="" style="--i: 1; --pos: 42% 50%" />
+    <img src="/img/idea-feeder.webp" alt="" style="--i: 2; --pos: 50% 70%" />
+    <img src="/img/volunteer-vet.webp" alt="" style="--i: 3; --pos: 58% 30%" />
+    <div class="login-art-copy">
+      <p class="login-insult">Jaanwar kahi ka!</p>
+      <ul class="login-supers">
+        <li style="--i: 0">Become as kind as they are.</li>
+        <li style="--i: 1">Become as carefree as they are.</li>
+        <li style="--i: 2">Become a <em>Jaanwar.</em></li>
+        <li style="--i: 3">Become a volunteer at TACO.</li>
+      </ul>
+    </div>
+  </aside>
   <main class="login-card">
     <img class="login-logo" src="/img/taco-logo.webp" alt="TACO" />
     <p class="login-kicker">A campaign by TSBI</p>
     <h1>Jaanwar <em>Kahika</em></h1>
+    <p class="login-lede">Two ideas for The Animal Care Organization. Log in to open the deck.</p>
 
     <form id="email-form" novalidate>
       <label for="email">Your work email</label>
@@ -30,6 +48,7 @@
     <p id="message" class="login-message" role="alert" aria-live="polite"></p>
     <p class="login-notice">To follow up on this deck, TSBI records which slides you view and for how long, your device, your approximate location, and screenshot or print attempts.</p>
   </main>
+  </div>
   <script type="module" src="/src/login.js"></script>
 </body>
 </html>

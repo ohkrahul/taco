@@ -6,6 +6,7 @@ import './styles/base.css';
 import * as deck from './deck.js';
 import * as slides from './sections/slides.js';
 import * as track from './track.js';
+import { pawTrail } from './paw.js';
 
 // Three looks of one deck: /forest (the default: the deck's own look), /street, /night (or ?v=). Same slides and
 // content; each look brings its own CSS (palette per tone, type, frames) and motion preset. T, or the look's name
@@ -20,24 +21,6 @@ const names = Object.keys(LOOKS);
 const asked = location.pathname.split('/').filter(Boolean).pop() || new URLSearchParams(location.search).get('v');
 const look = names.includes(asked) ? asked : 'forest';
 document.documentElement.dataset.variant = look;
-
-/** A paw print wherever the mouse walks, left and right in turn, fading out (mouse only; not with reduced motion). */
-function pawTrail() {
-  if (deck.reduced || !matchMedia('(pointer: fine)').matches) return;
-  let last = null;
-  let step = 0;
-  addEventListener('pointermove', (e) => {
-    if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 70) return;
-    const a = last ? Math.atan2(e.clientY - last.y, e.clientX - last.x) : -Math.PI / 2;
-    const side = step++ % 2 ? 9 : -9;
-    last = { x: e.clientX, y: e.clientY };
-    const p = document.createElement('i');
-    p.className = 'paw';
-    p.style.cssText = `left:${e.clientX - Math.sin(a) * side}px;top:${e.clientY + Math.cos(a) * side}px;rotate:${a + Math.PI / 2}rad`;
-    p.addEventListener('animationend', () => p.remove());
-    document.body.append(p);
-  }, { passive: true });
-}
 
 async function start() {
   const [, { default: v }] = await LOOKS[look]();
