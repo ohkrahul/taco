@@ -51,3 +51,22 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
   - **Learnings:** three indie photo prints on the right half. They are the deck's meme and Indies Got Talent photos, cropped below their captions with CSS `--ar` + `object-position: bottom`.
   - **Film:** the full voiceover script runs down the right side, one row per frame with a small frame image. The row on screen lights up; clicking a row jumps to its frame. It replaces the thumbnail strip.
   - **Summary:** the TACO × TSBI logos moved bottom-left, off the presenter bar.
+- 7 Dec 2026, round 2:
+  - **Cover:** a circular porthole of five photos that crossfade every 3.4 s; the paw trail walks up to it; the title takes the space the porthole leaves.
+  - **Breakers:** each one fans three of its chapter's pictures (`.prints`, shared with Learnings):
+    - Idea 1: two billboards and a film frame.
+    - Pre-Buzz: the three post photos.
+    - Idea 2: memes.
+  - **Mechanism:** a picture on each step card. The tags on them are ours: #IndiesGotTalent, On the podcast, the ♥ count, Winner · 2-year supply.
+  - **Summary:** a photo on each card.
+  - **New slide `#quiz`** (ours, after `#certified`): "Which jaanwar are you?" Three questions plus your name fill in a certificate, which then gets stamped. Nothing is stored. The Cow's "gentle" is ours, because the deck reuses the Monkey's line.
+  - **Smaller presenter bar** (the slide name is hidden).
+  - **Paw prints follow the mouse.**
+  - **Typing in a field is no longer a deck shortcut** (deck.js keydown).
+- 7 Dec 2026, published:
+  - **GitHub:** github.com/rahultsbi/taco, private. `gh` here is rahultsbi, which can't create ohkrahul repos; transfer it there if wanted.
+  - **Vercel:** project `jaanwar`, live at https://jaanwar.vercel.app, deployed from the CLI (`vercel deploy --prod`).
+    - Git connect failed: Vercel's GitHub app has no access to rahultsbi.
+    - Env vars were copied from tsbi-events' development values; TACO has its own `SESSION_SECRET`.
+    - Checked live: pages redirect to /login, media get a 401, and the login API validates input.
+  - **Admin:** add `taco: 'TACO'` to `SITES` in thums-up `src/admin.js` to filter TACO viewers on /admin. That is a thums-up push, not done yet.
