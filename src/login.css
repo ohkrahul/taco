@@ -1,5 +1,6 @@
 /* Login page in the TACO logo's colours: teal → lime → yellow on a near-black ink. */
 :root {
+  color-scheme: dark; /* the browser's own autofill and controls paint dark too */
   --bg: #0F1A1B; --line: rgba(241, 246, 240, 0.16); --teal: #6ACAB9; --lime: #A6D272; --accent: #EECA29;
   --logo: linear-gradient(90deg, #6ACAB9, #A6D272 55%, #EECA29); --brand: var(--teal);
   --text: #F1F6F0; --text-2: #A9BDB9; --bad: #FFB4A8; --good: #A6D272;
@@ -67,6 +68,8 @@ body.login {
 }
 .login input:-webkit-autofill { -webkit-text-fill-color: var(--text); caret-color: var(--text); box-shadow: 0 0 0 40px #0B1415 inset; }
 .login input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(106, 202, 185, 0.25); }
+/* a browser-filled field keeps its dark cover when focused too (the focus ring above would replace it) */
+.login input:-webkit-autofill:focus { box-shadow: 0 0 0 40px #0B1415 inset, 0 0 0 3px rgba(106, 202, 185, 0.25); }
 #code { font-size: 26px; letter-spacing: 0.45em; text-align: center; padding-left: calc(16px + 0.45em); }
 .login form > button[type='submit'] {
   margin-top: 6px; padding: 14px 16px; border: 0; border-radius: 10px; background: var(--logo); color: #0F1A1B;
