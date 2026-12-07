@@ -60,7 +60,7 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
   - **Mechanism:** a picture on each step card. The tags on them are ours: #IndiesGotTalent, On the podcast, the ♥ count, Winner · 2-year supply.
   - **Summary:** a photo on each card.
   - **New slide `#quiz`** (ours, after `#certified`): "Which jaanwar are you?" Three questions plus your name fill in a certificate, which then gets stamped. Nothing is stored. The Cow's "gentle" is ours, because the deck reuses the Monkey's line.
-  - **Smaller presenter bar** (the slide name is hidden).
+  - **Smaller presenter bar** (the slide name is hidden). It now shows on the live site too; the engine had it on only on localhost or with `?present`.
   - **Paw prints follow the mouse.**
   - **Typing in a field is no longer a deck shortcut** (deck.js keydown).
 - 7 Dec 2026, published:

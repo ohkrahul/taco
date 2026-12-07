@@ -305,8 +305,7 @@ export function start(delay = 0) {
     startScroll(at ? 0 : delay);
     update();
   } else {
-    // HUD: on by default on localhost (the pitch laptop) or with ?present; P toggles it anywhere.
-    hud.hidden = !(new URLSearchParams(location.search).has('present') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+    // HUD: always on (the user wants the arrows and the look switch on the live site too); P hides it.
     document.body.append(hud);
     go(at, { delay: at ? 0.45 : delay });
   }
