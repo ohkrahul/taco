@@ -69,4 +69,11 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
     - Git-connected to ohkrahul/taco: a push to `main` deploys production. (Connecting rahultsbi/taco had failed.)
     - Env vars were copied from tsbi-events' development values; TACO has its own `SESSION_SECRET`.
     - Checked live: pages redirect to /login, media get a 401, and the login API validates input.
-  - **Admin:** add `taco: 'TACO'` to `SITES` in thums-up `src/admin.js` to filter TACO viewers on /admin. That is a thums-up push, not done yet.
+  - **Admin:** thums-up /admin has a TACO filter (`taco: 'TACO'` in `SITES`, thums-up a65cfb7). Zoom thumbnails there show only for main/mural.
+- 7 Dec 2026, login page:
+  - **Left half:** four indie photos (insight-dog, drive-kids, idea-feeder, volunteer-vet) crossfade.
+    - Over them, "Jaanwar kahi ka!" is struck out, and the deck's supers change with each photo.
+    - middleware.js opens those four photos to visitors who aren't logged in. None show a celebrity.
+  - **Colours:** the TACO logo's teal → lime → yellow on near-black ink (the user found the forest green "too green").
+  - **Layout:** it sits in `.login-page`, not on body. An element injected by an extension in the user's Edge had broken the body grid.
+  - **Paw prints:** the mouse trail moved to `src/paw.js` + `src/paw.css`, shared by the deck and the login page.
