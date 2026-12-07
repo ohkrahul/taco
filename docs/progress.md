@@ -65,7 +65,7 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
   - **Typing in a field is no longer a deck shortcut** (deck.js keydown).
 - 7 Dec 2026, published:
   - **GitHub:** first pushed to github.com/rahultsbi/taco (private; `gh` here can't create ohkrahul repos). The user then created **github.com/ohkrahul/taco (public, the user's call: "it's just a pitch deck")**, now `origin`; the old one is remote `rahultsbi`.
-  - **Vercel:** project `jaanwar`, live at https://jaanwar.vercel.app, deployed from the CLI (`vercel deploy --prod`).
+  - **Vercel:** project `jaanwar`. The link to share is **https://taco-india.vercel.app** (the user wanted "taco" in it; taco.vercel.app is taken). https://jaanwar.vercel.app still works.
     - Git-connected to ohkrahul/taco: a push to `main` deploys production. (Connecting rahultsbi/taco had failed.)
     - Env vars were copied from tsbi-events' development values; TACO has its own `SESSION_SECRET`.
     - Checked live: pages redirect to /login, media get a 401, and the login API validates input.
