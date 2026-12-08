@@ -332,6 +332,15 @@
           <li class="zoomable" data-reveal><div class="phone"><img src="/img/prebuzz-manav.webp" alt="Instagram post by @mr.manav, a couple celebrating their dog's birthday: Possessive? Check. Protective? Check. Attention-seeking? Double check. Looks like there's more than one jaanwar in this relationship. #JaanwarKahiKa" /></div><span class="label">@mr.manav</span></li>
           <li class="zoomable" data-reveal><div class="phone"><img src="/img/prebuzz-devika.webp" alt="Instagram post by @whos.devika with a street dog: Apparently, being clingy, overprotective and a little obsessed makes me a jaanwar. Guilty as charged. Now it's time to put those instincts to good use. #JaanwarKahiKa" /></div><span class="label">@whos.devika</span></li>
         </ul>
+        <!-- ours, not in the deck: why John's voice fits. The outlets' own headlines, linked, set as our cards -->
+        <aside class="press" aria-labelledby="press-h">
+          <p class="label" id="press-h" data-reveal>Why John: he already speaks for them</p>
+          <ul>
+            <li data-reveal><a href="https://www.republicworld.com/entertainment/bollywood/john-abraham-joins-a-mission-to-create-shelter-for-strays-asks-fans-to-contribute" target="_blank" rel="noopener"><span>Republic World · June 2021</span><b>John Abraham joins a mission to create shelter for strays, asks fans to contribute</b></a></li>
+            <li data-reveal><a href="https://www.outlookindia.com/art-entertainment/john-abraham-writes-letter-to-chief-justice-over-court-order-on-stray-dogs-in-delhi" target="_blank" rel="noopener"><span>Outlook India · Aug 2025</span><b>John Abraham writes letter to Chief Justice over court order on stray dogs in Delhi: ‘Neither practical nor humane’</b></a></li>
+            <li data-reveal><a href="https://www.freepressjournal.in/entertainment/on-behalf-of-dogs-i-am-thankful-to-the-supreme-court-john-abraham-reacts-to-sc-modifying-its-verdict-on-stray-dogs" target="_blank" rel="noopener"><span>Free Press Journal · Aug 2025</span><b>‘On behalf of dogs, I am thankful to the Supreme Court’: John Abraham reacts to SC modifying its verdict on stray dogs</b></a></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -457,6 +466,24 @@
       </div>
     </section>
 
+    <!-- 13b · DOGESH BHAI (ours, not in the deck): India already makes stars of street dogs. News clips cut to silent
+         loops by scripts/fetch-clips.py; each keeps its credit. -->
+    <section id="dogesh" class="slide split-slide dogesh" data-tone="ink" data-label="Dogesh Bhai is already famous" data-chapter="Indies Got Talent">
+      <div class="split">
+        <div class="split-copy">
+          <p class="label" data-reveal>The internet calls him Dogesh Bhai</p>
+          <h2 data-reveal>India already makes <em>stars</em> of its indies.</h2>
+          <p class="body big" data-reveal>Every week a street dog goes viral and the comments crown him Dogesh Bhai. Indies Got Talent gives that fandom a stage, and every entry a meal.</p>
+        </div>
+        <ul class="clips">
+          <li data-reveal><video src="/video/dogesh-sultan.mp4" poster="/img/dogesh-sultan.webp" muted loop playsinline preload="none"></video><p><b>Rides Mumbai’s autos in shades.</b><span>Video: BBC News Hindi</span></p></li>
+          <li data-reveal style="--pos: 22% 50%"><video src="/video/dogesh-lambo.mp4" poster="/img/dogesh-lambo.webp" muted loop playsinline preload="none"></video><p><b>Stops a ₹3-crore Lamborghini.</b><span>Video: NDTV</span></p></li>
+          <li data-reveal><video src="/video/dogesh-bsf.mp4" poster="/img/dogesh-bsf.webp" muted loop playsinline preload="none"></video><p><b>Scales a 20-ft ladder for the BSF.</b><span>Video: The Tribune</span></p></li>
+          <li data-reveal><video src="/video/dogesh-show.mp4" poster="/img/dogesh-show.webp" muted loop playsinline preload="none"></video><p><b>Struts at Hyderabad’s indie dog show.</b><span>Video: ABN Telugu</span></p></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 14 · INDIES GOT TALENT (deck 28) -->
     <section id="igt" class="slide split-slide" data-tone="ink" data-label="TACO × Pedigree: Indies Got Talent" data-chapter="Indies Got Talent">
       <div class="split">
@@ -518,8 +545,40 @@
           <li data-reveal><figure class="meme"><img src="/img/meme-2.webp" alt="Meme: me saying I'll just have one bite" /><button class="vote" type="button" aria-label="Vote for this meme"><span class="heart" aria-hidden="true">♥</span><b data-votes="1927">1,927</b></button><span class="crown" aria-hidden="true">♛</span></figure></li>
           <li data-reveal><figure class="meme"><img src="/img/meme-3.webp" alt="Meme: me when that one relative asks 'aur shaadi kab?'" /><button class="vote" type="button" aria-label="Vote for this meme"><span class="heart" aria-hidden="true">♥</span><b data-votes="2203">2,203</b></button><span class="crown" aria-hidden="true">♛</span></figure></li>
           <li data-reveal><figure class="meme"><img src="/img/meme-4.webp" alt="Meme: me telling everyone I'm 5 minutes away" /><button class="vote" type="button" aria-label="Vote for this meme"><span class="heart" aria-hidden="true">♥</span><b data-votes="2655">2,655</b></button><span class="crown" aria-hidden="true">♛</span></figure></li>
+          <!-- ours, not in the deck: make your own entry from the deck's photos; it joins the vote (slides.js), nothing is stored -->
+          <li data-reveal class="meme-yours">
+            <figure class="meme" hidden><div class="meme-art"><img src="/img/insight-dog.webp" alt="" /><p class="meme-cap"></p></div><button class="vote" type="button" aria-label="Vote for your meme"><span class="heart" aria-hidden="true">♥</span><b data-votes="0">0</b></button><span class="crown" aria-hidden="true">♛</span></figure>
+            <button class="meme-make" type="button"><b aria-hidden="true">+</b><span>Make your own meme</span></button>
+          </li>
         </ul>
       </div>
+      <dialog class="maker" aria-labelledby="maker-h">
+        <form method="dialog" class="maker-in">
+          <div class="meme-art maker-preview" aria-hidden="true"><img src="/img/insight-dog.webp" alt="" /><p class="meme-cap"></p></div>
+          <div class="maker-side">
+            <h3 id="maker-h">Make your own meme</h3>
+            <fieldset class="maker-pics">
+              <legend class="label">1 · Pick an indie</legend>
+              <label><input type="radio" name="pic" value="/img/insight-dog.webp" checked /><span class="meme-art"><img src="/img/insight-dog.webp" alt="Indie with big ears" /></span></label>
+              <label style="--z: 1.44"><input type="radio" name="pic" value="/img/meme-1.webp" /><span class="meme-art"><img src="/img/meme-1.webp" alt="Indie giving a side-eye" /></span></label>
+              <label style="--z: 1.3"><input type="radio" name="pic" value="/img/meme-2.webp" /><span class="meme-art"><img src="/img/meme-2.webp" alt="Indie with a biscuit in its mouth" /></span></label>
+              <label style="--z: 1.34"><input type="radio" name="pic" value="/img/meme-4.webp" /><span class="meme-art"><img src="/img/meme-4.webp" alt="Indie lounging against a wall" /></span></label>
+              <label style="--z: 1.4"><input type="radio" name="pic" value="/img/meme-3.webp" /><span class="meme-art"><img src="/img/meme-3.webp" alt="Street cat looking unimpressed" /></span></label>
+            </fieldset>
+            <label class="maker-cap"><span class="label">2 · Write the caption</span><textarea name="cap" rows="2" maxlength="80" required>Me when they call me jaanwar and I take it as a compliment</textarea></label>
+            <div class="maker-ideas">
+              <span class="label">Or try one</span>
+              <button type="button">Me guarding the gully like I pay rent here</button>
+              <button type="button">Me waiting outside the chai stall since 6 am</button>
+              <button type="button">Me after one belly rub: you’re stuck with me now</button>
+            </div>
+            <div class="maker-go">
+              <button value="cancel" formnovalidate>Cancel</button>
+              <button value="add" class="maker-add">Add to the wall</button>
+            </div>
+          </div>
+        </form>
+      </dialog>
     </section>
 
     <!-- 18 · EXPECTED OUTCOME (deck 35) -->

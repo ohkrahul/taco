@@ -230,6 +230,7 @@ function memes(tl, el, sig) {
     items.forEach((m) => m.classList.toggle('is-top', count(m) === top));
   };
   crown();
+  maker(el, sig, crown);
   items.forEach((m) => {
     const btn = m.querySelector('.vote');
     btn.addEventListener('click', () => {
@@ -242,11 +243,52 @@ function memes(tl, el, sig) {
   });
   if (reduced) return;
   const live = setInterval(() => {
-    const m = items[Math.floor(Math.random() * items.length)];
+    const shown = items.filter((m) => !m.hidden);
+    const m = shown[Math.floor(Math.random() * shown.length)];
     set(m, count(m) + 1 + Math.floor(Math.random() * 3));
     crown();
   }, 900);
   return () => clearInterval(live);
+}
+
+/** Make your own meme (ours): pick one of the deck's photos, write a caption, and it joins the wall as its own entry
+ *  (the last tile), open to votes. Edit reopens the maker. Nothing is stored. */
+function maker(el, sig, crown) {
+  const dlg = el.querySelector('.maker');
+  const form = dlg.querySelector('form');
+  const yours = el.querySelector('.meme-yours');
+  const fig = yours.querySelector('.meme');
+  const make = yours.querySelector('.meme-make');
+  const draw = (art) => {
+    const pick = form.querySelector('[name=pic]:checked');
+    const text = form.cap.value.trim();
+    const cap = art.querySelector('.meme-cap');
+    art.querySelector('img').src = pick.value;
+    art.style.setProperty('--z', pick.closest('label').style.getPropertyValue('--z') || 1);
+    cap.textContent = text;
+    cap.style.fontSize = `${text.length > 48 ? 8.5 : text.length > 26 ? 10.5 : 12.5}cqw`;
+    return text;
+  };
+  const preview = () => draw(dlg.querySelector('.maker-preview'));
+  form.addEventListener('input', preview, { signal: sig });
+  dlg.querySelectorAll('.maker-ideas button').forEach((b) => b.addEventListener('click', () => {
+    form.cap.value = b.textContent;
+    preview();
+  }, { signal: sig }));
+  make.addEventListener('click', () => {
+    preview();
+    dlg.returnValue = ''; // Esc keeps the last value: don't let it re-add
+    dlg.showModal();
+  }, { signal: sig });
+  dlg.addEventListener('close', () => {
+    if (dlg.returnValue !== 'add') return;
+    fig.querySelector('img').alt = `Your meme: ${draw(fig.querySelector('.meme-art'))}`;
+    fig.hidden = false;
+    yours.classList.add('is-made');
+    make.querySelector('span').textContent = 'Edit';
+    crown();
+    if (!reduced) gsap.from(fig, { scale: 0.6, opacity: 0, rotation: -6, duration: 0.6, ease: 'back.out(2)' });
+  }, { signal: sig });
 }
 
 const own = { open, learnings, film, jaanwars, ooh, drive, certified, quiz, mechanism, drivers: (tl, el) => counters(tl, el, 0.9), memes, outcome: (tl, el) => counters(tl, el, 0.6) };

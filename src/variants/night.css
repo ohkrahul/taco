@@ -1,6 +1,5 @@
 /* Night Screening: the campaign as a premiere. Near-black slides with film grain and a vignette, Bebas Neue
    titles, subtitle yellow for the key words; a chapter opens with a projector beam sweeping the room. */
-@import '@fontsource/bebas-neue/400.css';
 
 html[data-variant='night'] {
   --f-bg: #0D140B; --f-text: #F3EFE4; --f-text2: #A9B29C; --f-brand: #FFD447; --f-card: #172013; --f-card-text: #F3EFE4; --f-line: rgba(243, 239, 228, 0.16); --f-on: #111;

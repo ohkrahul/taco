@@ -38,7 +38,10 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
   - The Cow is credited "Rekha or Ila Arun".
   - "XX" engagement on the outcome slide.
 - **Login and tracking** use the same Neon DB and SMTP as Thums Up/TSBI. Rows are `site = 'taco'`, the cookie is `taco_session`, and the site has its own `SESSION_SECRET`. The code email and the login page are in the Forest look.
-- Assets come only through `scripts/extract-deck.py`.
+- Assets come only through `scripts/extract-deck.py`, except the news clips on `#dogesh`, which come through `scripts/fetch-clips.py` (yt-dlp + ffmpeg). That script records each clip's source, cut and crop.
+- **News clips (`#dogesh`, ours, 8 Dec):** four viral indie-dog videos from news uploads on YouTube (BBC News Hindi, NDTV, The Tribune, ABN Telugu). Each is cut to a 5–7 s silent loop, with the channel's graphics cropped off and its credit on screen. The captions are ours. The user asked for them and did not want to download them by hand.
+- **Press cards (`#posts`, ours, 8 Dec):** three headlines on John Abraham speaking for street dogs, beside the pre-buzz phones: Republic World (June 2021, the Bezubaan shelter appeal), Outlook India (Aug 2025, his letter to the CJI), Free Press Journal (Aug 2025, thanking the court). The outlets' own headline words, set as our cards, each linking to its story. No screenshots.
+- **Meme maker (`#memes`, ours, 8 Dec):** a fifth tile on the wall opens a `<dialog>`: pick one of five deck photos (insight-dog, memes 1–4 zoomed in from the bottom past their captions with `--z`), write a caption or pick one of ours, and it joins the vote as "yours". Nothing is stored; a reload clears it. The deck has four memes; the wall now has five columns.
 
 ## Log
 
@@ -77,3 +80,8 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
   - **Colours:** the TACO logo's teal → lime → yellow on near-black ink (the user found the forest green "too green").
   - **Layout:** it sits in `.login-page`, not on body. An element injected by an extension in the user's Edge had broken the body grid.
   - **Paw prints:** the mouse trail moved to `src/paw.js` + `src/paw.css`, shared by the deck and the login page.
+- 8 Dec 2026, video and memes (the user: "add some video and meme related to this pitch"):
+  - **Dogesh Bhai** (`#dogesh`, new slide 16 of 22): four news clips in a 2×2 grid, credited (see Rulings).
+  - **Pre-Buzz:** the press cards column to the right of the phones; on phones it follows them.
+  - **Meme wall:** the meme maker. Bebas Neue now loads in main.js (it was the Night look's only), for the captions.
+  - Reviewed at 1440 in all three looks, at 1920 and on a 390 phone: the maker opens, arrows don't change slide while it's open, Esc doesn't re-add, no console errors.
