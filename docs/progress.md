@@ -85,3 +85,4 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
   - **Pre-Buzz:** the press cards column to the right of the phones; on phones it follows them.
   - **Meme wall:** the meme maker. Bebas Neue now loads in main.js (it was the Night look's only), for the captions.
   - Reviewed at 1440 in all three looks, at 1920 and on a 390 phone: the maker opens, arrows don't change slide while it's open, Esc doesn't re-add, no console errors.
+  - **Cover photos** change every 1.8 s with a 0.8 s fade (were 3.4 s and 1.4 s; the user found them too slow).

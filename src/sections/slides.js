@@ -24,10 +24,10 @@ function open(tl, el) {
   const pics = [...el.querySelectorAll('.open-pics img')];
   let k = pics.findIndex((p) => +getComputedStyle(p).opacity > 0.5);
   const tick = setInterval(() => {
-    gsap.to(pics[k], { opacity: 0, duration: 1.4, ease: 'power1.inOut' });
+    gsap.to(pics[k], { opacity: 0, duration: 0.8, ease: 'power1.inOut' });
     k = (k + 1) % pics.length;
-    gsap.fromTo(pics[k], { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power1.inOut' });
-  }, 3400);
+    gsap.fromTo(pics[k], { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power1.inOut' });
+  }, 1800);
   return () => clearInterval(tick);
 }
 
