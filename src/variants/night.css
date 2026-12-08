@@ -26,7 +26,6 @@ html[data-variant='night'] {
 [data-variant='night'] .jw-lines .jw-last { color: #FFD447; }
 [data-variant='night'] .m-win { color: #111; }
 [data-variant='night'] .insult { font-size: clamp(28px, 3.2vw, 62px); }
-[data-variant='night'] .open-routes span { color: #FFD447; box-shadow: inset 0 0 0 1px rgba(255, 212, 71, 0.4); }
 
 /* chapter: a projector beam sweeps the room, then a flash */
 [data-variant='night'] .fx i:nth-child(1) { left: 50%; top: -20vh; width: 60vw; height: 150vh; margin-left: -30vw; transform-origin: 50% 0; background: linear-gradient(to bottom, rgba(255, 236, 170, 0.55), rgba(255, 236, 170, 0) 80%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(12px); }

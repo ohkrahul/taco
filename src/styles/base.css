@@ -88,9 +88,6 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 12px; 
 .hdr-tools { margin-left: auto; display: flex; align-items: center; gap: 14px; }
 .menu-btn { display: none; font-family: var(--font-label); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand); transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.9s var(--ease); }
-.logout-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); transition: color 0.3s; }
-.logout-btn:hover, .logout-btn:focus-visible { color: var(--text); }
-.logout-btn svg { width: 16px; height: 16px; }
 .on-light { --text: var(--c-text); --text-2: var(--c-text2); --line: var(--c-line); --brand: var(--c-brand); }
 
 /* Presenter bar (localhost or ?present; P toggles) */
@@ -130,8 +127,6 @@ figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 12px; 
 .open { --d: min(40vw, 70vh); }
 .open-copy { max-width: calc(100vw - var(--d) - var(--gut) * 2.8 - 4vw); }
 .open-title { font-size: clamp(60px, 6.6vw, 150px); line-height: 0.95; }
-.open-routes { display: flex; flex-wrap: wrap; gap: 10px 14px; }
-.open-routes span { padding: 9px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); font-family: var(--font-label); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }
 .open-hint { position: absolute; left: calc(var(--gut) * 1.4); bottom: 5vh; }
 .open .b2 { display: none; }
 /* the porthole: right of the title, a slow crossfade of photos (slides.js) */

@@ -36,7 +36,6 @@ html[data-variant='street'] {
 [data-variant='street'] .jw-tabs button[aria-selected='true'] { box-shadow: 4px 4px 0 #1B1A17; }
 [data-variant='street'] .m-win { rotate: -2deg; }
 [data-variant='street'] .sub { background: #F5B21C; color: #1B1A17; font-style: normal; font-family: var(--font-display); font-weight: 800; border-radius: 4px; }
-[data-variant='street'] .open-routes span { background: #1B1A17; color: #F5B21C; box-shadow: none; }
 [data-variant='street'] .paw-trail li { background: #1B1A17; }
 
 /* chapter: a rubber stamp thuds down in the middle */

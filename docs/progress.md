@@ -37,7 +37,9 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
   - The Cow's Super 1 repeats the Monkey's "Become as carefree as they are".
   - The Cow is credited "Rekha or Ila Arun".
   - "XX" engagement on the outcome slide.
-- **Login and tracking** use the same Neon DB and SMTP as Thums Up/TSBI. Rows are `site = 'taco'`, the cookie is `taco_session`, and the site has its own `SESSION_SECRET`. The code email and the login page are in the Forest look.
+- **Login is off (8 Dec, the client's call):** she didn't want a code, or the campaign line the login page shows, before the pitch ("thoda build up chahiye tha"). middleware.js now only sends /login to the deck; the logout button is gone. The deck, its celebrity photos and the news clips are open to anyone with the link. Viewer tracking needs a login, so no visits reach /admin. To lock again, restore middleware.js from 0d1c41b and put the logout button back.
+- **No reveal before the pitch:** the tab title is just "TACO Campaign" (it is also the WhatsApp link preview) and the cover has no idea names.
+- **Login and tracking (when on)** use the same Neon DB and SMTP as Thums Up/TSBI. Rows are `site = 'taco'`, the cookie is `taco_session`, and the site has its own `SESSION_SECRET`. The code email and the login page are in the Forest look.
 - Assets come only through `scripts/extract-deck.py`, except the news clips on `#dogesh`, which come through `scripts/fetch-clips.py` (yt-dlp + ffmpeg). That script records each clip's source, cut and crop.
 - **News clips (`#dogesh`, ours, 8 Dec):** four viral indie-dog videos from news uploads on YouTube (BBC News Hindi, NDTV, The Tribune, ABN Telugu). Each is cut to a 5–7 s silent loop, with the channel's graphics cropped off and its credit on screen. The captions are ours. The user asked for them and did not want to download them by hand.
 - **Press cards (`#posts`, ours, 8 Dec):** three headlines on John Abraham speaking for street dogs, beside the pre-buzz phones: Republic World (June 2021, the Bezubaan shelter appeal), Outlook India (Aug 2025, his letter to the CJI), Free Press Journal (Aug 2025, thanking the court). The outlets' own headline words, set as our cards, each linking to its story. No screenshots.
@@ -86,3 +88,4 @@ site's engine (deck.js, zoom.js, login, tracking), with the content made interac
   - **Meme wall:** the meme maker. Bebas Neue now loads in main.js (it was the Night look's only), for the captions.
   - Reviewed at 1440 in all three looks, at 1920 and on a 390 phone: the maker opens, arrows don't change slide while it's open, Esc doesn't re-add, no console errors.
   - **Cover photos** change every 1.8 s with a 0.8 s fade (were 3.4 s and 1.4 s; the user found them too slow).
+- 8 Dec 2026, login off: see Rulings. Cover pills (Idea 1 · Jaanwar Kahika / Idea 2 · Indies Got Talent) removed; title "TACO Campaign".
